@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#0b4a47">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>طلبات وصّل</title>
+<meta name="description" content="متابعة طلبات التوصيل في وصّل: بحث باسم الزبون وترتيب حسب التاريخ أو المبلغ.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='5' fill='%230b4a47'/%3E%3Cg transform='translate%284 4%29 scale%28.6667%29' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z'/%3E%3Cpath d='M12 22V12'/%3E%3Cpath d='m3.3 7 8.7 5 8.7-5'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 8.7 5 8.7-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-search-x" viewBox="0 0 24 24"><path d="m13.5 8.5-5 5"/><path d="m8.5 8.5 5 5"/><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+    <symbol id="i-desc" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4"/><path d="M7 20V4"/><path d="M11 4h10"/><path d="M11 8h7"/><path d="M11 12h4"/></symbol>
+    <symbol id="i-asc" viewBox="0 0 24 24"><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/><path d="M11 12h4"/><path d="M11 16h7"/><path d="M11 20h10"/></symbol>
+  </defs>
+</svg>
+
+<header class="topbar"><div class="wrap"><svg class="icon mark" aria-hidden="true"><use href="#i-box"/></svg><span class="brand">وصّل</span><span class="brand-sub">متابعة الطلبات</span></div></header>
+
+<main class="wrap">
+  <div class="head"><h1>طلبات التوصيل</h1>
+  <p id="summary" class="summary" aria-live="polite"></p></div>
+
+  <div class="toolbar" role="search">
+    <div class="search">
+      <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="search" type="search" placeholder="ابحث باسم الزبون" aria-label="بحث باسم الزبون" autocomplete="off" disabled>
+    </div>
+    <div class="sort">
+      <div class="seg" role="group" aria-label="ترتيب حسب">
+        <button type="button" class="seg-btn" data-key="date" aria-pressed="true" disabled>التاريخ</button>
+        <button type="button" class="seg-btn" data-key="amount" aria-pressed="false" disabled>المبلغ</button>
+      </div>
+      <button id="sort-dir" class="btn" type="button" disabled><svg class="icon" aria-hidden="true"><use id="sort-icon" href="#i-desc"/></svg><span id="sort-label">الأحدث أولًا</span></button>
+    </div>
+  </div>
+
+  <section id="state" class="state" role="status" hidden></section>
+
+  <div id="results" hidden>
+    <table class="orders" role="table" aria-label="قائمة طلبات التوصيل">
+      <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">رقم الطلب</th><th scope="col" role="columnheader">اسم الزبون</th><th scope="col" role="columnheader">المبلغ</th><th scope="col" role="columnheader">التاريخ</th><th scope="col" role="columnheader">الحالة</th></tr></thead>
+      <tbody id="rows" role="rowgroup"></tbody>
+    </table>
+  </div>
+</main>
+<noscript><p class="wrap">تحتاج هذه الصفحة إلى تفعيل JavaScript لعرض الطلبات.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

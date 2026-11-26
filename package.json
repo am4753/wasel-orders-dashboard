@@ -1,0 +1,7 @@
+{
+  "name": "wassil-orders",
+  "version": "1.0.0",
+  "private": true,
+  "description": "صفحة متابعة طلبات التوصيل لشركة وصّل",
+  "scripts": { "start": "npx --yes serve ." }
+}
